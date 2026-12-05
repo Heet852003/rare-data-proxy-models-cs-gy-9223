@@ -67,3 +67,9 @@ Run `python scripts/check_data.py` before handing files to another member. It ch
 `tests/fixtures/sample/` is ready to use without downloading anything. It contains 30 artificial rows, a separate answer lookup, 20/5/5 splits, and eight-dimensional vectors. The real vectors have 384 columns. Use the sample to connect interfaces, never to report experiment results.
 
 Regenerate it with `python scripts/make_sample.py`. See `experiments/data_contract.md` for the handoff to the sampling and runner components.
+
+## GitHub checks
+
+The data workflow runs the tests, prepares each dataset, checks the files, and checks offline cache reuse. Each successful dataset job saves a `data-<dataset>` artifact on the workflow run page. Extract its contents in the repository root, then run `python scripts/check_data.py` after all three artifacts are extracted. Artifacts are retained for 14 days.
+
+To save the counts and hashes locally, run `python scripts/check_data.py --report experiments/data_checks.json`. This report is generated from the files on your machine.

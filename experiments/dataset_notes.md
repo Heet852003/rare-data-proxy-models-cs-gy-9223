@@ -36,7 +36,7 @@ Normalize Unicode with NFKC and collapse whitespace, but keep punctuation and ca
 
 Use a 70/10/20 train/validation/test split with seed 42. For CUAD these percentages apply to source groups, so row proportions differ. Stratify groups by whether they contain a positive. Using gold labels to construct balanced evaluation partitions is separate from model training: neither the sampler nor the real labeler receives those answers. All sampler seeds reuse these fixed partitions.
 
-A split without both classes is rejected. Validation or test splits with fewer than 20 positives are flagged rather than silently enlarged or rebalanced. `experiments/data_checks.json` records the checked counts and hashes from the full preparation run.
+A split without both classes is rejected. Validation or test splits with fewer than 20 positives are flagged rather than silently enlarged or rebalanced. Run `python scripts/check_data.py --report experiments/data_checks.json` to record the checked counts and hashes. The GitHub data artifacts include the report for each dataset.
 
 ## Embeddings
 
