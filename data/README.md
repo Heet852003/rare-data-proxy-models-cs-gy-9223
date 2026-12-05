@@ -14,6 +14,8 @@ On Windows, activate with `.venv\Scripts\activate`. For a CPU-only PyTorch insta
 
 The first run downloads the pinned dataset snapshots and embedding model. It prepares all three full datasets and computes embeddings on CPU. No API key is needed. Repeating the command checks the existing files and reuses them. To work without network access after the first run, add `--offline`.
 
+If encoding stops, run the same command again. It checks the input hash, model settings, and completed vectors, then resumes from the last flushed batch in `embedding_progress.json`. An unmarked partial array is rejected instead of being overwritten. Resumed runs are marked `timing_complete: false`, because their wall-clock timing does not cover the whole preparation.
+
 For one dataset:
 
 ```bash
