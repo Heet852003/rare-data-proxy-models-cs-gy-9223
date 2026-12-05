@@ -165,6 +165,8 @@ def validate_prepared(directory):
         if file_hash(directory / name) != expected:
             raise ValueError(f'Prepared file changed: {name}')
     rows = load_rows(directory)
+    if any('label' in row or 'original_label' in row for row in rows):
+        raise ValueError('Text rows must not contain gold labels')
     check_records(rows)
     with (directory / 'gold_labels.csv').open() as handle:
         gold = list(csv.DictReader(handle))

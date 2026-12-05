@@ -15,7 +15,7 @@ Our focus is sampling. When very few rows match a query, a random sample may mis
 
 We will start with a logistic regression proxy trained on text embeddings. Each method will use the same label budget and evaluation split. We will compare positive examples found, precision, recall, F1, and time spent on sampling and training. LLM calls and costs will be recorded separately.
 
-The project brief requires at least three datasets with human gold labels. We still need to finalize the selection: one benchmark used by Chung et al., one with naturally rare positives, and one with a more nuanced predicate. Jigsaw Toxic Comments and query-based relevance datasets are candidates.
+The data setup uses Banking77, Jigsaw threats, and CUAD non-compete passages. Their source snapshots, predicates, and label handling are described in [the dataset notes](experiments/dataset_notes.md).
 
 ## Repository layout
 
@@ -38,12 +38,14 @@ git clone https://github.com/Heet852003/rare-data-proxy-models-cs-gy-9223.git
 cd rare-data-proxy-models-cs-gy-9223
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-data.txt
 ```
 
 On Windows, activate the environment with `.venv\Scripts\activate`.
 
-The repo currently contains the project structure and initial experiment settings. The experiment runner and LLM integration have not been implemented yet.
+Data preparation is implemented in `src/data.py`, `src/datasets.py`, and `src/embeddings.py`. See [data setup](data/README.md) for the preparation command and [the shared format](experiments/data_contract.md) for the handoff to the sampler and runner. The small sample under `tests/fixtures/sample/` works without downloads.
+
+The sampling methods, experiment runner, and LLM integration are separate team tasks and are not implemented in this change.
 
 ## Working together
 

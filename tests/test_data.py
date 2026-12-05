@@ -104,10 +104,6 @@ def test_cuad_labels_only_complete_spans():
         cuad_passages(document, 'Non-Compete')
 
 
-
-
-
-
 def test_shared_sample_has_separate_answers_and_expected_splits():
     path = Path(__file__).parent / 'fixtures' / 'sample'
     rows = load_rows(path)
@@ -121,10 +117,23 @@ def test_shared_sample_has_separate_answers_and_expected_splits():
     assert all('label' not in row for row in rows)
 
 
-
-
 def test_check_rejects_a_contract_shared_across_splits():
     rows = [{'row_id': 'a', 'text': 'first clause', 'group_id': 'contract', 'split': 'train'},
             {'row_id': 'b', 'text': 'second clause', 'group_id': 'contract', 'split': 'test'}]
     with pytest.raises(ValueError, match='source group'):
         check_records(rows)
+
+
+def test_checker_rejects_answers_in_the_text_file(tmp_path):
+    from src.datasets import file_hash
+    write_prepared(prepared(), tmp_path, {})
+    rows = load_rows(tmp_path)
+    rows[0]['label'] = 1
+    path = tmp_path / 'rows.jsonl'
+    path.write_text(''.join(json.dumps(row) + '\n' for row in rows))
+    metadata_path = tmp_path / 'metadata.json'
+    metadata = json.loads(metadata_path.read_text())
+    metadata['checksums']['rows.jsonl'] = file_hash(path)
+    metadata_path.write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match='must not contain gold labels'):
+        validate_prepared(tmp_path)
