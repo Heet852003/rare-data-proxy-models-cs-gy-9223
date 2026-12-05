@@ -1,0 +1,30 @@
+{"row_id": "sample_001", "text": "The customer wants to activate a new card. Example 1.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_002", "text": "The customer says a card payment used the wrong exchange rate. Example 2.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_003", "text": "The customer wants to activate a new card. Example 3.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_004", "text": "The customer says a card payment used the wrong exchange rate. Example 4.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_005", "text": "The customer wants to activate a new card. Example 5.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_006", "text": "The customer says a card payment used the wrong exchange rate. Example 6.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_007", "text": "The customer wants to activate a new card. Example 7.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_008", "text": "The customer says a card payment used the wrong exchange rate. Example 8.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_009", "text": "The customer wants to activate a new card. Example 9.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_010", "text": "The customer says a card payment used the wrong exchange rate. Example 10.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_011", "text": "The customer wants to activate a new card. Example 11.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_012", "text": "The customer says a card payment used the wrong exchange rate. Example 12.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_013", "text": "The customer wants to activate a new card. Example 13.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_014", "text": "The customer says a card payment used the wrong exchange rate. Example 14.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_015", "text": "The customer wants to activate a new card. Example 15.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_016", "text": "The customer says a card payment used the wrong exchange rate. Example 16.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_017", "text": "The customer wants to activate a new card. Example 17.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_018", "text": "The customer says a card payment used the wrong exchange rate. Example 18.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_019", "text": "The customer wants to activate a new card. Example 19.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_020", "text": "The customer says a card payment used the wrong exchange rate. Example 20.", "dataset": "sample", "split": "train"}
+{"row_id": "sample_021", "text": "The customer wants to activate a new card. Example 21.", "dataset": "sample", "split": "validation"}
+{"row_id": "sample_022", "text": "The customer says a card payment used the wrong exchange rate. Example 22.", "dataset": "sample", "split": "validation"}
+{"row_id": "sample_023", "text": "The customer wants to activate a new card. Example 23.", "dataset": "sample", "split": "validation"}
+{"row_id": "sample_024", "text": "The customer says a card payment used the wrong exchange rate. Example 24.", "dataset": "sample", "split": "validation"}
+{"row_id": "sample_025", "text": "The customer wants to activate a new card. Example 25.", "dataset": "sample", "split": "validation"}
+{"row_id": "sample_026", "text": "The customer says a card payment used the wrong exchange rate. Example 26.", "dataset": "sample", "split": "test"}
+{"row_id": "sample_027", "text": "The customer wants to activate a new card. Example 27.", "dataset": "sample", "split": "test"}
+{"row_id": "sample_028", "text": "The customer says a card payment used the wrong exchange rate. Example 28.", "dataset": "sample", "split": "test"}
+{"row_id": "sample_029", "text": "The customer wants to activate a new card. Example 29.", "dataset": "sample", "split": "test"}
+{"row_id": "sample_030", "text": "The customer says a card payment used the wrong exchange rate. Example 30.", "dataset": "sample", "split": "test"}

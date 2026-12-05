@@ -1,0 +1,8 @@
+{
+  "artificial": true,
+  "rows": 30,
+  "dimensions": 8,
+  "seed": 42,
+  "predicate": "Does the customer report the wrong exchange rate on a card payment?",
+  "note": "Made-up texts and vectors for interface checks only. Not experiment data."
+}
