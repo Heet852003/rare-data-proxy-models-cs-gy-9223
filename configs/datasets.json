@@ -1,0 +1,53 @@
+{
+  "banking77": {
+    "source": "https://huggingface.co/datasets/PolyAI/banking77",
+    "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+    "license": "CC BY 4.0",
+    "predicate": "Does the customer report that a card payment used the wrong exchange rate? Exclude cash withdrawals and bank transfers.",
+    "positive_label": 17,
+    "label_name": "card_payment_wrong_exchange_rate",
+    "files": {
+      "banking77_train.parquet": {
+        "url": "https://huggingface.co/datasets/PolyAI/banking77/resolve/1846984189f2bc0ac51c6fc3a600fa9e1714e0c6/data/train-00000-of-00001.parquet",
+        "sha256": "8dc89b87a188509c42cce5a086e8f7c1ff4a225bdd9ae3f23e6cdfa5806e363a",
+        "bytes": 293553
+      },
+      "banking77_test.parquet": {
+        "url": "https://huggingface.co/datasets/PolyAI/banking77/resolve/1846984189f2bc0ac51c6fc3a600fa9e1714e0c6/data/test-00000-of-00001.parquet",
+        "sha256": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341",
+        "bytes": 92409
+      }
+    }
+  },
+  "jigsaw_threat": {
+    "source": "https://huggingface.co/datasets/google/jigsaw_toxicity_pred",
+    "mirror": "https://huggingface.co/datasets/tasksource/jigsaw_toxicity",
+    "revision": "d72c9a21492fe5db98cebb029f4fb0ec20e78e30",
+    "license": "CC0 annotations; Wikipedia text retains CC BY-SA 3.0 terms",
+    "predicate": "Does this comment contain a threat of violence or harm against a person or group?",
+    "label_name": "threat",
+    "files": {
+      "jigsaw.csv": {
+        "url": "https://huggingface.co/datasets/tasksource/jigsaw_toxicity/resolve/d72c9a21492fe5db98cebb029f4fb0ec20e78e30/train.csv",
+        "sha256": "bd4084611bd27c939ba98e5e63bc3e5a2c1a4e99477dcba46c829e4c986c429d",
+        "bytes": 68802655
+      }
+    }
+  },
+  "cuad_noncompete": {
+    "source": "https://huggingface.co/datasets/theatticusproject/cuad",
+    "revision": "a3c393f5d103fd0c516374e4fdff676c8176dcb1",
+    "license": "CC BY 4.0",
+    "predicate": "Does this passage restrict a party from competing with the counterparty, or from operating in a particular geography, business, or technology sector?",
+    "label_name": "Non-Compete",
+    "passage_words": 256,
+    "stride_words": 128,
+    "files": {
+      "cuad.json": {
+        "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/a3c393f5d103fd0c516374e4fdff676c8176dcb1/CUAD_v1/CUAD_v1.json",
+        "sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "bytes": 40128638
+      }
+    }
+  }
+}
