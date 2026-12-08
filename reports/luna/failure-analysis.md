@@ -142,18 +142,6 @@ The label swap controls the last training step. The selected training rows
 still came from Luna-guided sampling. A different labeler could also change
 which rows the sampler chooses, which this check does not measure.
 
-## Conclusion and follow-up
-
-The low scores reflect real weaknesses of this configuration against these
-benchmarks. The audit supports keeping the completed Luna comparison as the
-main experiment. A stronger labeler should first be compared on the same
-validation examples with the same questions, including difficult negatives.
-For Jigsaw, a threshold selected on validation is a separate classifier
-experiment. For CUAD, compare embeddings that better preserve clause-level
-meaning or classify shorter clause-aligned units under a clearly documented
-benchmark protocol. Keep any such follow-ups separate from the original
-held-out scores.
-
 [Final results](results.md) · [Per-run metrics](summary.csv) ·
 [Aggregate metrics](aggregate.csv) · [Dataset preparation](../../experiments/dataset_notes.md) ·
 [Classifier implementation](../../src/proxy.py)
