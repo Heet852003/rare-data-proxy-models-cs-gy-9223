@@ -45,7 +45,54 @@ On Windows, activate the environment with `.venv\Scripts\activate`.
 
 Data preparation is implemented in `src/data.py`, `src/datasets.py`, and `src/embeddings.py`. See [data setup](data/README.md) for the preparation command and [the shared format](experiments/data_contract.md) for the handoff to the sampler and runner. The small sample under `tests/fixtures/sample/` works without downloads.
 
-The sampling methods, experiment runner, and LLM integration are separate team tasks and are not implemented in this change.
+## Run the comparison
+
+Install `requirements.txt` and put the prepared datasets under `data/processed/`.
+You can extract the GitHub Actions artifacts into the repository, or install
+`requirements-data.txt` and run `python scripts/prepare_data.py` to download the
+pinned sources and build all three datasets and embeddings locally.
+See [data setup](data/README.md) for both options and the verification command.
+Copy `.env.example` to `.env` and set `API_KEY`. The template selects OpenAI
+and GPT-6 Luna. For another Chat Completions-compatible API, set
+`API_BASE_URL`, `API_KEY`, and `MODEL` for that service. Set the base URL
+without `/chat/completions`. Terminal values override the ignored `.env` file.
+
+Check the model on ten Banking77 validation rows (up to ten API calls):
+
+```powershell
+python scripts/check_labeler.py
+```
+
+Then time a validation pilot:
+
+```powershell
+python scripts/run_experiment.py --dataset banking77 --labels api --methods random --budgets 200 --seeds 42 --max-api-requests 260 --pilot
+```
+
+Omit `--pilot` for held-out test evaluation. With `--dataset all` and the
+default methods, budgets and seeds, the runner schedules 81 runs. Use one
+model and API consistently for the final comparison. The local answer
+cache is keyed by base URL, model, prompt version and row identity.
+
+Set `--max-api-requests` for the full command, including retries. Luna
+defaults to four concurrent requests within a sampling round and 120
+request starts per minute. Other endpoints default to one worker and 25
+requests per minute. Use `--workers` and `--requests-per-minute` to match
+the API project's limits. Run one invocation at a time.
+
+If a run stops at a request cap or rate limit, rerun the same settings
+when ready to reuse successful cached answers.
+
+Offline integration check:
+
+```powershell
+python scripts/run_experiment.py --dataset sample --labels simulated --budgets 20 --seeds 42 --batch-size 5
+```
+
+Each invocation prints the output directory in the paths of its run records.
+To generate a CSV and an F1 figure from that directory, run
+`python scripts/summarize_results.py <run-directory>`. The CSV includes
+failed runs. The figure averages F1 only where a proxy produced predictions.
 
 ## Working together
 
