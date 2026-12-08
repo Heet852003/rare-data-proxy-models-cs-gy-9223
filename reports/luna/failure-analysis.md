@@ -97,7 +97,7 @@ The examples above concern Luna's training labels. Errors on the held-out
 test set come from the logistic regression proxy. At seed 42 and 500 labels,
 the Banking77 proxy flagged ?When I got cash, the exchange rate applied was
 wrong.? A withdrawal is expressly excluded by the question. The Jigsaw
-proxy flagged a standalone insult, ?GO TO HELL ASSHOLE?, where the
+proxy flagged a standalone insult, where the
 benchmark found no threat. A CUAD false alarm discussed the geographic area
 in which a franchise site could be proposed and clarified that the
 designation did not grant territorial rights. The passage's geography
