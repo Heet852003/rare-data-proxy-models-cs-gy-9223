@@ -142,6 +142,32 @@ The label swap controls the last training step. The selected training rows
 still came from Luna-guided sampling. A different labeler could also change
 which rows the sampler chooses, which this check does not measure.
 
+## Validation follow-up with focused labeling prompts
+
+For Jigsaw and CUAD, we reused the 200 training rows originally selected
+by uncertainty sampling at seed 42. We trained two classifiers per dataset
+on the same embeddings, once with the original Luna labels and once with
+fresh labels from a focused prompt. The Jigsaw guidance distinguished
+threats from insults, wishes of harm, and quotations. The CUAD guidance
+asked Luna to identify the party and activity restricted by an operative
+clause. Classifier settings were fixed and scoring used only validation
+rows.
+
+| Dataset | Prompt | Precision | Recall | F1 | True positives | False positives |
+|---|---|---:|---:|---:|---:|---:|
+| Jigsaw | Original | 9.51% | 57.45% | .163 | 27 | 257 |
+| Jigsaw | Focused | 10.00% | 40.43% | .160 | 19 | 171 |
+| CUAD | Original | 6.75% | 40.74% | .116 | 11 | 152 |
+| CUAD | Focused | 4.58% | 51.85% | .084 | 14 | 292 |
+
+The focused prompts changed 5 training labels on Jigsaw and 12 on CUAD.
+Jigsaw traded fewer false alarms for fewer true positives and ended with
+similar F1. CUAD found three more positives and produced 140 more false
+alarms, lowering F1. We retained the original prompts for the main results.
+This diagnostic measures the effect of relabeling fixed training rows at
+one budget and seed. It leaves open how focused prompts would change the
+sampler's choices in a new run.
+
 [Final results](results.md) · [Per-run metrics](summary.csv) ·
 [Aggregate metrics](aggregate.csv) · [Dataset preparation](../../experiments/dataset_notes.md) ·
 [Classifier implementation](../../src/proxy.py)
